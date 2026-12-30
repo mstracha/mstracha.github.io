@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evidence-First Testing of a Real-Time Teleoperation System | Mark Strachan</title>
+  <title>Adversarial Testing of a Real-Time Teleoperation System | Mark Strachan</title>
   <link rel="canonical" href="https://mark-strachan.com/research/ats-tci/">
   <style>
     body { margin: 0; background: #050608; color: #e6edf5; font: 1rem/1.68 'JetBrains Mono', 'Roboto Mono', monospace; }
     main { max-width: 76ch; margin: auto; padding: 2rem 1.5rem 4rem; }
     h1 { font-size: 1.85rem; line-height: 1.3; }
     h2 { font-size: 1.12rem; text-transform: uppercase; border-top: 1px solid #334155; padding-top: 1.5rem; margin-top: 2rem; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
     p, li { color: #aebcd1; }
     ol, ul { padding-left: 1.5rem; }
     li { margin-bottom: .75rem; }
@@ -22,35 +23,56 @@
   <main>
     <nav aria-label="Portfolio"><a href="https://mark-strachan.com/#showcase">Back to Showcase</a></nav>
     <header>
-      <h1>Evidence-First Testing of a Real-Time Teleoperation System</h1>
+      <h1>Adversarial Testing of a Real-Time Teleoperation System</h1>
       <p>Mark Strachan</p>
     </header>
-    <p>What happens when a controller receives two commands exactly one minimum interval apart? The Adversarial Testing System (ATS) tested that boundary and the cases one nanosecond to either side. The results exposed a disagreement about whether the endpoint was included and led to a correction in the Teleoperation Command Interpolator (TCI).</p>
+    <p>This project connects three independently versioned systems: a real-time Teleoperation Command Interpolator (TCI), an Adversarial Testing System (ATS), and an optional semantic-cache extension. Together they show how deterministic evidence, bounded machine intelligence, and human engineering decisions can expose subtle software behavior, correct the test apparatus itself, and measure the value of an optimization without transferring authority to a model.</p>
     <h2>Results at a glance</h2>
-    <p><strong>45.5% fewer measured provider tokens.</strong> Across 792 trials, gated semantic caching reduced advisory model calls from 264 to 144 and measured tokens from 96,195 to 52,422. All three study arms detected all 24 seeded defects. Caching is optional and disabled by default.</p>
-    <p><strong>A correction the campaign rejected.</strong> Program D identified a separate reconstruction problem that caused the validator to refuse requests. The proposed correction, CEP, missed its effectiveness targets in a frozen 1,500-request replay and was not adopted. TASK-072 remains unresolved.</p>
-    <p>These are bounded software results. They do not establish hardware validation, safety certification, universal defect coverage or hard real-time guarantees.</p>
-    <h2>Read the research</h2>
-    <p>Start with the synthesis for the full story, or use the index to follow the evidence through the campaign and cache study.</p>
-    <ol>
-      <li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf">Evidence-First Improvement of a Real-Time Teleoperation System (PDF)</a></li>
-      <li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf">Publication index and reading order (PDF)</a></li>
-      <li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf">ATS over TCI: the testing campaign (PDF)</a></li>
-      <li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf">TCI performance and reliability (PDF)</a></li>
-      <li><a href="https://raw.githubusercontent.com/mstracha/teleoperation-command-interpolator/06c70e979ebb1f5945ef39f284c630952775ba2f/docs/design/exports/TeleoperationCommandInterpolatorDesign.pdf">Teleoperation Command Interpolator design record (PDF)</a></li>
-      <li><a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/download/v1.0.0/intelligent-adversarial-testing-design.pdf">Intelligent Adversarial Testing design (PDF)</a></li>
-      <li><a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/download/v1.0.0/ats-semantic-cache-whitepaper.pdf">Semantic cache study (PDF)</a></li>
-      <li><a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/download/v1.0.0/cached-ats-architecture.pdf">Cached ATS architecture (PDF)</a></li>
-    </ol>
-    <h2>Source and releases</h2>
     <ul>
-      <li><a href="https://github.com/mstracha/teleoperation-command-interpolator">Teleoperation Command Interpolator repository</a> · <a href="https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.1">TCI v1.0.1 release</a></li>
-      <li><a href="https://github.com/mstracha/adversarial-testing-system">Adversarial Testing System repository</a> · <a href="https://github.com/mstracha/adversarial-testing-system/releases/tag/v1.0.0">ATS v1.0.0 release</a></li>
-      <li><a href="https://github.com/mstracha/cached-adversarial-testing-system">Cached ATS repository</a> · <a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/tag/v1.0.0">Cached ATS v1.0.0 release</a></li>
+      <li><strong>45.50% fewer measured provider tokens.</strong> In a pinned 792-trial study, gated semantic caching reduced advisory-model calls from 264 to 144 and measured provider tokens from 96,195 to 52,422.</li>
+      <li><strong>Defect sensitivity preserved.</strong> All three study arms retained all 24 seeded-defect detections. The gated arm produced zero matched-control false findings, unsafe reuse, cross-scope reuse, or finding disagreement in the frozen workload.</li>
+      <li><strong>A one-nanosecond contract discrepancy.</strong> ATS reduced an inclusive minimum-message-interval disagreement to below, equal, and one-nanosecond-above boundary cases, enabling a versioned TCI correction and focused regression tests.</li>
+      <li><strong>A floating-point boundary defect.</strong> Source-informed analysis found that polynomial representation could erase a requested nonzero subnormal acceleration. The corrected TCI rejects the lost boundary and retains native regression coverage.</li>
+      <li><strong>An observed operating profile.</strong> Corrected-build studies characterized admitted traffic through 500 messages/s, Hold and recovery transitions, jitter, adjacent message swaps, short sustained ingress, controller lateness, skipped periods, and cleanup behavior on the tested Windows host.</li>
+      <li><strong>An adaptive investigation that rejected its own correction.</strong> Program D retained an unresolved hypothesis, exposed a separate estimator/reconstruction over-refusal mechanism, revised CEP under independent review, and then rejected CEP after it failed the decisive gates in a frozen 1,500-request replay.</li>
     </ul>
-    <h2>Authorship and synthetic augmentation</h2>
-    <p>Mark Strachan is the author and project owner. Language models and synthetic agents assisted with research, development, testing and drafting. Deterministic checks and human review governed the evidence and decisions.</p>
-    <p><a href="https://mark-strachan.com/#contact">Contact Mark Strachan</a></p>
+    <p>These are bounded software results. They are not claims of robot or hardware validation, certification, universal defect coverage, or a hard-real-time guarantee.</p>
+    <h2>Start here</h2>
+    <p>The short <strong>Evidence-First Improvement of a Real-Time Teleoperation System</strong> synthesis introduces the complete project and points into the detailed evidence. The publication index then provides the recommended reading order across the campaign, architecture, performance, and cache-study papers.</p>
+    <ol>
+<li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf">Evidence-First Improvement of a Real-Time Teleoperation System (PDF)</a></li>
+<li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf">Publication index and reading order (PDF)</a></li>
+<li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf">ATS over TCI: the testing campaign (PDF)</a></li>
+<li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf">TCI performance and reliability (PDF)</a></li>
+<li><a href="https://raw.githubusercontent.com/mstracha/teleoperation-command-interpolator/06c70e979ebb1f5945ef39f284c630952775ba2f/docs/design/exports/TeleoperationCommandInterpolatorDesign.pdf">Teleoperation Command Interpolator design record (PDF)</a></li>
+<li><a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/download/v1.0.0/intelligent-adversarial-testing-design.pdf">Intelligent Adversarial Testing design (PDF)</a></li>
+<li><a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/download/v1.0.0/ats-semantic-cache-whitepaper.pdf">Semantic cache study (PDF)</a></li>
+<li><a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/download/v1.0.0/cached-ats-architecture.pdf">Cached ATS architecture (PDF)</a></li>
+    </ol>
+    <h2>The three repositories</h2>
+    <h3>Teleoperation Command Interpolator</h3>
+    <p>TCI accepts lower-rate teleoperation messages and produces bounded interpolated trajectories for a higher-rate controller. Its repository owns the runtime architecture, state machine, quintic trajectory construction, numerical contracts, build, and native regression suite.</p>
+    <h3>Adversarial Testing System</h3>
+    <p>ATS combines deterministic target execution and mechanical oracles with durable LangGraph orchestration and bounded DSPy/model assistance. Models may propose, reduce, criticize, and explain; deterministic software and human review retain authority over evidence, verdicts, corrections, and publication.</p>
+    <h3>Cached ATS</h3>
+    <p>Cached ATS adds disabled, exact, and gated-semantic reuse around validated optional model invocations. Caching is disabled by default. It cannot execute TCI, alter telemetry, replace a mechanical oracle, classify safety, accept a finding, or make a human decision.</p>
+    <ul>
+<li><a href="https://github.com/mstracha/teleoperation-command-interpolator">Teleoperation Command Interpolator repository</a> · <a href="https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.1">TCI v1.0.1 release</a></li>
+<li><a href="https://github.com/mstracha/adversarial-testing-system">Adversarial Testing System repository</a> · <a href="https://github.com/mstracha/adversarial-testing-system/releases/tag/v1.0.0">ATS v1.0.0 release</a></li>
+<li><a href="https://github.com/mstracha/cached-adversarial-testing-system">Cached ATS repository</a> · <a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/tag/v1.0.0">Cached ATS v1.0.0 release</a></li>
+    </ul>
+    <h2>Why the cache result matters</h2>
+    <p>The first diverse workload produced exact-cache savings but no semantic hits. Investigation showed that semantically reusable candidates had been scoped more narrowly than the advisory task and that source and target traces were not mutually compatible. M4g corrected those integration defects without weakening admission criteria or changing the authority boundary.</p>
+    <p>The resulting positive study is therefore not a tuned demonstration that omits the failed result. It is a versioned scientific sequence: failed semantic configuration, diagnosed integration cause, corrected configuration, preregistered three-arm rerun, and retained evidence. Exact caching reduced calls by 18.18%; gated semantic reuse reduced them by 45.45%, adding a further 27.27 percentage points of call reduction while preserving the measured testing outcome.</p>
+    <h2>Why the ATS findings matter</h2>
+    <p>The campaign did not simply ask a model to find bugs. ATS bound every candidate to a named target, scenario, property, oracle, and evidence identity. It rejected invalid experiments, repaired its own initial corpus, reduced discrepancies, separated observations from contractual failures, and retained negative or inconclusive results.</p>
+    <p>That discipline made two very different corrections possible: a semantic boundary disagreement in message admission and a numerical representation boundary in quintic construction. It also turned successful runs into useful engineering evidence by characterizing timing, state transitions, delivery behavior, and recovery rather than treating “no defect found” as an empty result.</p>
+    <p>Program D shows the same discipline operating adaptively. Bounded searches did not establish consequential post-Running behavior from the tiny represented subnormal loss, and TASK-072 remains unresolved. The investigation changed its question, identified a separate deterministic estimator/reconstruction inconsistency, designed and repeatedly reviewed CEP, and rejected that correction when its frozen replay failed the preregistered effectiveness targets. The negative result is part of the publication record rather than being tuned away.</p>
+    <h2>Reproduction and evidence</h2>
+    <p>Each repository retains its own source identities, evidence manifests, digests, reproduction instructions, limitations, and authorship disclosure. The public packages exclude credentials, private host routing, internal operational transcripts, and local machine paths. Optional model and cache layers can be removed without changing deterministic ATS execution.</p>
+    <h2>Author and contact</h2>
+    <p>Mark Strachan is the author and project owner. Language models and synthetic agents assisted with source review, scenario ideation, implementation, test execution, analysis, and drafting. Their output was treated as untrusted until reviewed against source control, deterministic validation, mechanical oracles, retained evidence, and human decisions.</p>
+    <p>For professional or commercial interest, contact Mark through <a href="https://mark-strachan.com/#contact">mark-strachan.com</a>. Contact information is intentionally maintained on the site rather than duplicated in machine-readable project files.</p>
   </main>
 </body>
 </html>
