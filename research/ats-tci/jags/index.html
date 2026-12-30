@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review Summary for Jags Ramnarayan | Mark Strachan</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mark-strachan.com/research/ats-tci/jags/">
+  <style>
+    body { margin: 0; background: #050608; color: #e6edf5; font: 1rem/1.68 'JetBrains Mono', 'Roboto Mono', monospace; }
+    main { max-width: 76ch; margin: auto; padding: 2rem 1.5rem 4rem; }
+    h1 { font-size: 1.85rem; line-height: 1.3; }
+    h2 { font-size: 1.12rem; text-transform: uppercase; border-top: 1px solid #334155; padding-top: 1.5rem; margin-top: 2rem; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
+    p, li { color: #aebcd1; }
+    ol, ul { padding-left: 1.5rem; }
+    li { margin-bottom: .75rem; }
+    a { color: #66fcf1; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    @media (max-width: 520px) { h1 { font-size: 1.45rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Teleoperation Command Interpolator, Adversarial Testing System, and Semantic Cache Study</h1>
+    <h2>Review Summary for Jags Ramnarayan</h2>
+    <p><strong>Upstream cache:</strong> <a href="https://github.com/mariadb-JagsR/gated-semantic-cache">GatedSemanticCache</a></p>
+    <p>This package documents a complete software-quality research program: a real-time teleoperation command interpolator, an evidence-first intelligent testing system, the adaptive campaign that used that system to characterize and refine the interpolator, and a three-arm study of exact and gated semantic caching.</p>
+    <p>For an overview of the three systems, the campaign findings, and the reading list, see <a href="https://mark-strachan.com/research/ats-tci/">Adversarial Testing of a Real-Time Teleoperation System</a>.</p>
+    <p>The master document is <a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf"><em>Evidence-First Improvement of a Real-Time Teleoperation System</em> (PDF)</a> · <a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md">Markdown source</a>.</p>
+    <h2>Benefit Added by the Cache</h2>
+    <p>The final paid-provider study executed 792 measured trials across eight ATS campaign families. Relative to no cache, gated semantic caching reduced live advisory-model calls by <strong>45.45%</strong> and measured provider tokens by <strong>45.50%</strong>. It preserved all 24/24 seeded-defect detections and produced zero matched-control false findings, unsafe reuse, cross-scope reuse, or finding disagreement.</p>
+    <p>The result is valuable because the savings were measured on a varied analytical workload while deterministic execution, mechanical oracles, evidence, safety classification, finding acceptance, and human decisions remained outside the cache boundary. For this workload, the measured token reduction corresponds to approximately <strong>1.83 times as much model-assisted analytical work per equal token budget</strong>. This is a bounded efficiency result rather than a universal runtime-speed or provider-price claim.</p>
+    <p>Read more:</p>
+    <ul>
+      <li><a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md#cache-benefit">Cache result in the master synthesis</a></li>
+      <li>Cached ATS repository: <a href="https://github.com/mstracha/cached-adversarial-testing-system/releases/download/v1.0.0/ats-semantic-cache-whitepaper.pdf">Semantic cache whitepaper (PDF)</a> · <a href="https://github.com/mstracha/cached-adversarial-testing-system/blob/v1.0.0/docs/whitepapers/ATS_SEMANTIC_CACHE_WHITEPAPER.md">Markdown source</a></li>
+      <li>Cached ATS repository: <a href="https://github.com/mstracha/cached-adversarial-testing-system/blob/v1.0.0/studies/semantic-cache/results/M4G_TRACE_COMPATIBLE_RESULT_2026-12-15.md">M4g trace-compatibility results</a></li>
+      <li>Cached ATS repository: <a href="https://github.com/mstracha/cached-adversarial-testing-system/blob/v1.0.0/studies/semantic-cache/README.md">Semantic cache study README</a></li>
+    </ul>
+    <h2>ATS Discoveries</h2>
+    <p>ATS first exposed errors in its own corpus and assumptions. It repaired those experimental defects without rewriting the earlier evidence, then reduced a real TCI contract/implementation disagreement to a one-nanosecond message-ingress boundary. The corrected candidate passed the frozen 33-launch virtual-time campaign. Later real-thread studies characterized message rates through 500 messages/s, delivery jitter, sender-time ordering, sustained ingress, recovery, controller timing, and cleanup on the pinned Windows host.</p>
+    <p>Source-informed analysis then found a subnormal floating-point boundary where quintic coefficient construction could erase a requested nonzero acceleration. The represented loss was extraordinarily small, and bounded searches did not establish consequential post-Running behavior. The corrected implementation rejects the lost boundary and retains focused native regression coverage.</p>
+    <p>The effort to test whether that edge could become consequential exposed a separate and more operationally relevant mechanism. Small deterministic inconsistencies in estimated boundary derivatives could receive approximately <code>10^5</code> reconstruction gain in the dominant boundary-velocity channel, causing otherwise modest command streams to be refused by trajectory validation.</p>
+    <p>ATS and its operator, another LLM agent running Nous Research Hermes, developed committed end-point projection (CEP) as a candidate correction. The proposal underwent five design revisions, independent review, isolated implementation, activation repair, timing characterization, hardened build checks, and a frozen 1,500-request differential replay. CEP then failed both decisive effectiveness gates: it accepted 18/200 target cases (9.0%) against a target of at least 95%, while a second track still refused 91/148 cases (61.5%) against a target below 5%. It was rejected and not adopted.</p>
+    <p>That negative result is an important part of the work. The campaign did not promote an elegant correction merely because it was plausible or move its thresholds after seeing the replay. The evidence instead suggests that the reconstruction-gain and over-refusal mechanism is rooted in the present TCI architecture. Future research can compare simpler interpolation, timestamp-aware Kalman derivative estimation, explicit jerk-limited planning, constrained splines, and an ATS-guided learned selector or meta-interpolator.</p>
+    <p>Read more:</p>
+    <ul>
+      <li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf">Complete adaptive ATS-over-TCI campaign (PDF)</a> · <a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/whitepapers/ATS_TCI_WHITEPAPER.md">Markdown source</a></li>
+      <li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf">TCI performance and reliability characterization (PDF)</a> · <a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md">Markdown source</a></li>
+      <li><a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/whitepapers/LEARNED_META_INTERPOLATOR_FUTURE_DIRECTION.md">Future architectural research direction</a></li>
+    </ul>
+    <h2>Components</h2>
+    <p>The package contains three software products now published and their supporting evidence:</p>
+    <ol>
+      <li><strong>Teleoperation Command Interpolator:</strong> the numerical, stateful, real-time system under study.</li>
+      <li><strong>Adversarial Testing System:</strong> deterministic execution and mechanical oracles with durable LangGraph orchestration, bounded DSPy/model assistance, adaptive investigation, replay, and retained evidence.</li>
+      <li><strong>Cached ATS:</strong> a separately versioned distribution adding disabled, exact, and gated-semantic reuse around validated model-assisted work.</li>
+    </ol>
+    <p>Read more:</p>
+    <ul>
+      <li><a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md#components">Component overview in the master synthesis</a></li>
+      <li><a href="https://github.com/mstracha/adversarial-testing-system/raw/v1.0.0/docs/design/exports/AdversarialTestingSystemDesign.pdf">ATS architecture (PDF)</a> · <a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/design/AdversarialTestingSystemDesign.md">Markdown source</a></li>
+      <li><a href="https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf">Publication set and recommended reading order (PDF)</a> · <a href="https://github.com/mstracha/adversarial-testing-system/blob/v1.0.0/docs/PUBLICATION_INDEX.md">Markdown source</a></li>
+    </ul>
+    <h2>Authorship and Synthetic Augmentation Disclosure</h2>
+    <p>Mark Strachan is the author and project owner. Language models and synthetic agents assisted with source review, scenario ideation, implementation, test execution, analysis, and drafting. Their outputs were treated as proposals and accepted only through source-control review, deterministic validation, mechanical oracles, retained evidence, independent review where required, and human decisions. Synthetic agents did not own executable admission, mechanical verdicts, finding acceptance, or publication decisions.</p>
+    <p>These releases are now public and are being shared for factual and technical review. They claim no robot or hardware validation, universal defect coverage, hard-real-time guarantee, or safety certification. Questions and corrections are welcome through <a href="https://mark-strachan.com/">https://mark-strachan.com/</a>.</p>
+  </main>
+</body>
+</html>
